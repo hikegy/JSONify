@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e17">
+  <meta name="description" content="A tiny, private JSON toolkit by hikegy. Format, minify and validate JSON in your browser.">
+  <title>JSONify — a tiny JSON toolkit</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="JSONify home">
+      <span class="brand-mark">{ }</span>
+      <span>JSON<span class="brand-muted">ify</span></span>
+    </a>
+    <div class="topbar-right">
+      <span class="privacy"><span class="privacy-dot"></span> Runs locally in your browser</span>
+      <a class="byline" href="https://github.com/" target="_blank" rel="noreferrer">by <strong>hikegy</strong></a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> A TINY JSON TOOLKIT</div>
+      <h1>JSON, <span>without the drama.</span></h1>
+      <p>Format, minify and validate JSON in a couple of clicks.<br class="desktop-only"> No uploads. No accounts. No mysterious business.</p>
+    </section>
+
+    <section class="workspace" aria-label="JSON editor">
+      <div class="panel editor-panel">
+        <div class="panel-head">
+          <div class="panel-title"><span class="file-icon">{ }</span> INPUT <span class="subtle-label">.json</span></div>
+          <button class="text-button" id="load-example" type="button">Load example ↗</button>
+        </div>
+        <label class="sr-only" for="input">Paste JSON here</label>
+        <textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='Paste your JSON here...
+
+{
+  "hello": "world",
+  "hikegy": true
+}'></textarea>
+        <div class="panel-foot">
+          <span id="input-stats">0 characters</span>
+          <button class="text-button" id="clear" type="button">Clear input</button>
+        </div>
+      </div>
+
+      <div class="actions" aria-label="JSON actions">
+        <button class="action-button primary" id="format" type="button"><span>✳</span> Format</button>
+        <button class="action-button" id="minify" type="button"><span>⌁</span> Minify</button>
+        <button class="action-button" id="validate" type="button"><span>✓</span> Validate</button>
+      </div>
+
+      <div class="panel output-panel">
+        <div class="panel-head">
+          <div class="panel-title"><span class="output-icon">↳</span> OUTPUT <span class="subtle-label">.json</span></div>
+          <button class="copy-button" id="copy" type="button" disabled><span>▢</span> Copy</button>
+        </div>
+        <pre id="output" class="output" aria-live="polite"><span class="placeholder">Your result will show up here.</span></pre>
+        <div class="panel-foot">
+          <span id="output-stats">Waiting for input</span>
+          <span class="status" id="status" role="status"><span class="status-dot"></span> Ready</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="message" id="message" role="status" aria-live="polite"></div>
+
+    <section class="bottom-note">
+      <div class="note-icon">⌘</div>
+      <div><strong>Small tool. Quiet privacy.</strong><p>Your JSON is processed on this device. This page does not send it to a server.</p></div>
+      <span class="version">v1.0.0</span>
+    </section>
+
+    <footer><span>maybe hikegy</span><span>BUILD · EXPLORE · REPEAT</span></footer>
+  </main>
+</body>
+</html>
